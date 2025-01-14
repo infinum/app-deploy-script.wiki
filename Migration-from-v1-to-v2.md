@@ -27,7 +27,17 @@ script_version=v2
 ```
 
 #### Update CI/CD triggers
-As new script will now generate triggering tag in new format (`ci/..../date-time`), open your CI/CD project and update triggers to something like this:
+The new script will generate a triggering tag in a new format (`ci/..../date-time`). Open your CI/CD project and update triggers to conform to the new tag format. 
+A simple example would be checking if the tag starts with `ci/`:
+```bash
+ci/*
+```
+or if it contains a specific environment:
+```bash
+ci/(.+)?internal-staging (+regex check)
+```
+
+More complex (and precise) regex would check the exact date-time format from the script, and that tag starts with `ci`:
 ```bash
 ^ci/(.+)/([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}-[0-9]{2}-[0-9]{2})$
 ```
@@ -36,7 +46,7 @@ In this example, workflow will be triggered by any tag starting with `ci/` and e
 #### Add tagging step
 At the end of the CI/CD workflow, after the step for uploading the app to the deployment service, add a new script step and add logic for creating the deployment tag. For this, you can use `app-deploy tagging` command. For example:
 ```bash
-# Install app deploy script sillently
+# Install app deploy script silently
 sudo /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/infinum/app-deploy-script/refs/heads/feature/v2/help-readme/install.sh)" --silent
 
 # Take $BITRISE_BUILD_NUMBER. 
