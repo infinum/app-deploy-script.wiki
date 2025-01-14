@@ -3,7 +3,7 @@
 In addition to the project readme, you can find some additional information here.
 
 ## Chapters
-* []()
+* [Script modifications](https://github.com/infinum/app-deploy-script/wiki/Script-modifications)
 
 ## Contributing
 
