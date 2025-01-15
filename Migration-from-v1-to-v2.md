@@ -47,7 +47,7 @@ In this example, workflow will be triggered by any tag starting with `ci/` and e
 At the end of the CI/CD workflow, after the step for uploading the app to the deployment service, add a new script step and add logic for creating the deployment tag. For this, you can use `app-deploy tagging` command. For example:
 ```bash
 # Install app deploy script silently
-sudo /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/infinum/app-deploy-script/refs/heads/feature/v2/help-readme/install.sh)" --silent
+sudo /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/infinum/app-deploy-script/master/install.sh)" --silent
 
 # Take $BITRISE_BUILD_NUMBER. 
 # In that case correct build number will be set to the tag if multiple builds are triggered in parallel.
