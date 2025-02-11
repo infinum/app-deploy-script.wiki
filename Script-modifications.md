@@ -6,7 +6,7 @@ The only part that should be changed is stored inside the `.deploy-options.sh` f
 
 > Keep in mind that the prefix `internal-' should be used for builds created for internal testing, while builds for beta testing (e.g., Google Play Beta or Apple TestFlight) or public release should be prefixed as `beta—' or `play store`/ `app store`.
 
-**Final variable name inside the `deploy_options` function must stay: `target`** 
+**Final variable name inside the `deploy_options` function must stay: `environments`** 
 
 ### Configuration flags
 
